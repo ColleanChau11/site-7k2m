@@ -95,7 +95,15 @@ figure .ph{transition:transform .6s var(--ease)}figure:hover .ph{transform:scale
 figcaption{font-size:.9rem;line-height:1.4;color:var(--mu);margin-top:10px}
 .ph.video{aspect-ratio:4/5}.ph.social{aspect-ratio:1/1}.ph.print{aspect-ratio:3/4}
 .two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,6vw,80px)}
-.two p{margin:0 0 16px;max-width:34em}img.me-photo{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 25%;border-radius:18px;max-width:420px;justify-self:end}@media(max-width:760px){img.me-photo{justify-self:start;max-width:320px}}
+.two p{margin:0 0 16px;max-width:34em}#hobbies .hbm{overflow:hidden;margin:0 calc(-1 * clamp(16px,4vw,48px));-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+#hobbies .hbt{display:flex;gap:18px;width:max-content;animation:hbs 38s linear infinite}
+#hobbies .hbm:hover .hbt{animation-play-state:paused}
+#hobbies .hb{margin:0;width:clamp(200px,26vw,300px);flex:none}
+#hobbies .hb img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;background:var(--sf)}
+#hobbies .hb figcaption{margin-top:10px;font-size:.95rem;color:var(--tx)}
+@keyframes hbs{to{transform:translateX(calc(-50% - 9px))}}
+@media(prefers-reduced-motion:reduce){#hobbies .hbm{overflow-x:auto}#hobbies .hbt{animation:none}}
+img.me-photo{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 25%;border-radius:18px;max-width:420px;justify-self:end}@media(max-width:760px){img.me-photo{justify-self:start;max-width:320px}}
 .tools{margin:0;padding:0;list-style:none;color:var(--mu);font-size:.95rem}
 .tools li{padding:8px 0;border-bottom:1px solid var(--bd)}
 .links{display:flex;flex-wrap:wrap;gap:6px 26px;margin:20px 0 0;color:var(--mu);font-size:.95rem}
@@ -397,6 +405,10 @@ a:hover{text-decoration-color:var(--ac-d)!important;text-decoration-thickness:2p
 </div>
 <img class="me-photo" src="about-photo.jpg" alt="Portrait of Collean" width="1000" height="1333" loading="eager">
 </div>
+</section>
+<section id="hobbies">
+<h2>Hobbies</h2>
+<div class="hbm"><div class="hbt"><figure class="hb"><img src="hob-crafts.jpg" alt="Painting pumpkins at a craft night" width="360" height="450" loading="lazy"><figcaption>Arts and crafts</figcaption></figure><figure class="hb"><img src="hob-friends.jpg" alt="Hot chocolate at a cozy café" width="360" height="450" loading="lazy"><figcaption>Hanging out with friends</figcaption></figure><figure class="hb"><img src="hob-cats.jpg" alt="A cat tasting a heart-shaped treat" width="360" height="450" loading="lazy"><figcaption>With my cats</figcaption></figure><figure class="hb"><img src="hob-nails.jpg" alt="Nails with 3D flower nail art" width="360" height="450" loading="lazy"><figcaption>Getting my nails done</figcaption></figure><figure class="hb" aria-hidden="true"><img src="hob-crafts.jpg" alt="" width="360" height="450" loading="lazy"><figcaption>Arts and crafts</figcaption></figure><figure class="hb" aria-hidden="true"><img src="hob-friends.jpg" alt="" width="360" height="450" loading="lazy"><figcaption>Hanging out with friends</figcaption></figure><figure class="hb" aria-hidden="true"><img src="hob-cats.jpg" alt="" width="360" height="450" loading="lazy"><figcaption>With my cats</figcaption></figure><figure class="hb" aria-hidden="true"><img src="hob-nails.jpg" alt="" width="360" height="450" loading="lazy"><figcaption>Getting my nails done</figcaption></figure></div></div>
 </section>
 <section id="career">
 <h2>Career recap</h2>
