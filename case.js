@@ -48,3 +48,25 @@
   });
   if(any){var sc=document.createElement('script');sc.async=true;sc.src='https://www.instagram.com/embed.js';document.body.appendChild(sc);}
 })();
+
+/* Click any case-study image to view it full screen. Esc, click or X closes; arrow keys step through images. */
+(function(){
+  var sel='.dbody img';
+  var ov=null,im=null,cap=null,list=[],idx=0,last=null;
+  function imgs(){return [].slice.call(document.querySelectorAll(sel)).filter(function(i){return i.offsetParent!==null&&!i.closest('a')})}
+  function build(){
+    ov=document.createElement('div');ov.className='lb';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Image viewer');ov.hidden=true;
+    ov.innerHTML='<button class="lb-x" type="button" aria-label="Close image">&times;</button><button class="lb-p" type="button" aria-label="Previous image">&#8249;</button><button class="lb-n" type="button" aria-label="Next image">&#8250;</button><figure class="lb-f"><img alt=""><figcaption></figcaption></figure>';
+    document.body.appendChild(ov);im=ov.querySelector('img');cap=ov.querySelector('figcaption');
+    ov.addEventListener('click',function(e){if(e.target.closest('.lb-p')){step(-1)}else if(e.target.closest('.lb-n')){step(1)}else if(e.target!==im){close()}});
+  }
+  function show(){var s=list[idx];im.src=s.currentSrc||s.src;im.alt=s.alt||'';cap.textContent=s.alt||'';
+    ov.classList.toggle('one',list.length<2)}
+  function step(d){idx=(idx+d+list.length)%list.length;show()}
+  function open(el){if(!ov)build();list=imgs();idx=Math.max(0,list.indexOf(el));last=document.activeElement;show();ov.hidden=false;document.documentElement.classList.add('lb-open');ov.querySelector('.lb-x').focus()}
+  function close(){if(!ov||ov.hidden)return;ov.hidden=true;im.removeAttribute('src');document.documentElement.classList.remove('lb-open');if(last&&last.focus)last.focus()}
+  document.addEventListener('click',function(e){var t=e.target;if(t&&t.matches&&t.matches(sel)&&!t.closest('a')&&!t.closest('.lb')){e.preventDefault();open(t)}});
+  document.addEventListener('keydown',function(e){if(!ov||ov.hidden)return;if(e.key==='Escape')close();else if(e.key==='ArrowRight'&&list.length>1)step(1);else if(e.key==='ArrowLeft'&&list.length>1)step(-1)});
+  document.querySelectorAll(sel).forEach(function(i){i.style.cursor='zoom-in'});
+  new MutationObserver(function(){document.querySelectorAll(sel).forEach(function(i){i.style.cursor='zoom-in'})}).observe(document.body,{childList:true,subtree:true});
+})();
